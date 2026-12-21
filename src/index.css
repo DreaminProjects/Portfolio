@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --background: oklch(98.2% 0.009 85);
+  --card: oklch(99.4% 0.005 85);
+  --foreground: oklch(25.5% 0.018 80);
+  --muted-foreground: oklch(51% 0.017 80);
+  --primary: oklch(43% 0.055 131);
+  --primary-foreground: oklch(98.5% 0.008 90);
+  --secondary: oklch(94.5% 0.019 95);
+  --border: oklch(88.1% 0.013 85);
+
+  --sage: oklch(91.8% 0.033 127);
+  --peach: oklch(93.3% 0.035 55);
+  --lavender: oklch(93.1% 0.028 294);
+  --sand: oklch(93.1% 0.041 85);
+  --blue: oklch(92.2% 0.026 235);
+  --rose: oklch(93.9% 0.026 24);
+  --art-ink: oklch(36% 0.037 126);
+  --paper-shadow: 0 9px 25px oklch(25% 0.02 80 / 0.07);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--sage);
+    color: var(--foreground);
+  }
+}
+
+.serif-word {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.serif-regular {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+}
+
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1.5px;
+  background-color: var(--primary);
+  transition: width 0.2s ease;
+}
+
+.nav-link-underline:hover::after {
+  width: 100%;
+}
+
+.project-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--paper-shadow);
+}
+
+.project-card .image-open {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.project-card:hover .image-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-card-offset {
+  box-shadow: 0 4px 0 var(--border);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skill-card-offset:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  box-shadow: 0 9px 0 var(--border);
+}
+
+.contact-circle {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.contact-circle:hover {
+  transform: rotate(10deg) scale(1.03);
+}
