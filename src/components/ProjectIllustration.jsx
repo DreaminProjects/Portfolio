@@ -3,7 +3,7 @@ export default function ProjectIllustration({ type, bgVar, compact = true }) {
 
   return (
     <div
-      className={`relative overflow-hidden rounded-[12px] p-5 ${heightClass}`}
+      className={`illustration-zoom relative overflow-hidden rounded-[12px] p-5 ${heightClass}`}
       style={{ backgroundColor: bgVar }}
     >
       {type === 'erp' && (

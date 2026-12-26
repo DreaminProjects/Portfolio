@@ -8,13 +8,12 @@ export const PROFILE = {
   availability: 'Available remotely',
   statusBadge: 'OPEN TO OPPORTUNITIES',
   github: 'https://github.com/DreaminProjects',
-  githubArchive: 'https://github.com/krishnaher0',
   linkedin: 'https://www.linkedin.com/in/krishna-bhandari-365748427/',
 };
 
 export const MASCOT_QUIPS = [
   'A little curious. A lot to build.',
-  'Hey, nice to meet you! ✦',
+  'Hey, nice to meet you!',
   'Good ideas start with a hello.',
   'Live the present. Build what’s next.',
 ];
@@ -25,8 +24,10 @@ export const PROJECTS = [
     num: '01',
     eyebrow: '01 / BUSINESS SYSTEMS',
     title: 'ProjectERP',
+    status: 'Live',
+    liveUrl: 'https://projecterp-web.vercel.app',
     description:
-      'Connecting accounting, inventory and manufacturing in a Nepal-focused business platform.',
+      'Voice-operated ERP for Nepali furniture, tiles and hardware shops — speak in Nepali or English, confirm the draft, done.',
     tags: ['React', 'NestJS', 'PostgreSQL'],
     bgVar: 'var(--sage)',
     artType: 'erp',
@@ -34,20 +35,75 @@ export const PROJECTS = [
     problem:
       'Growing furniture and hardware businesses often run accounting ledgers, warehouse stock, and shop-floor manufacturing in disconnected spreadsheets — creating blind spots and slow reconciliation.',
     approach:
-      'Architected a multi-tenant ERP platform using React, a TypeScript API gateway, PostgreSQL domain services, and Docker Compose dev setup so finance, inventory, and production share one source of truth.',
+      'Built and deployed a multi-tenant ERP (React + TypeScript services + PostgreSQL on Vercel, Render and Neon) with a supervised assistant: it drafts sales, purchases and payments from typed or spoken Nepali/English, and nothing posts until the owner confirms.',
     inside: [
-      'Unified overview across Accounting, Inventory & Manufacturing',
+      'Chat + push-to-talk voice in Nepali and English, confirm-before-post',
       'Multi-tenant domain separation with PostgreSQL',
-      'Documented architecture & transparent production-readiness notes',
+      'Attendance, payments due, reports and a platform-admin trial flow',
     ],
     links: [
+      { label: 'Visit live product', url: 'https://projecterp-web.vercel.app' },
       { label: 'Explore repository', url: 'https://github.com/DreaminProjects/ProjectERP' },
     ],
   },
   {
-    id: 'production-management',
+    id: 'kalpit-films',
     num: '02',
-    eyebrow: '02 / SALESFORCE · FELLOWSHIP',
+    eyebrow: '02 / PRODUCTION PLATFORM · PARTNERSHIP',
+    title: 'Kalpit Films',
+    status: 'Live',
+    liveUrl: 'https://app.kalpitfilms.com',
+    description:
+      'End-to-end production platform for Kalpit Films, the production company I am in partnership in — projects, people and roles in one workspace.',
+    tags: ['React', 'NestJS', 'PostgreSQL'],
+    bgVar: 'var(--peach)',
+    artType: 'production',
+    modalTagline: 'From first idea to final frame.',
+    problem:
+      'A production company runs many projects with many people in different roles per project; scripts, casting, schedules and approvals fragment across chats and spreadsheets.',
+    approach:
+      'Built and deployed the platform behind app.kalpitfilms.com (React PWA + NestJS + PostgreSQL, media in Cloudflare R2) with approved access, per-project roles and a website editor that publishes to kalpitfilms.com.',
+    inside: [
+      'Many projects, many people, different roles per project',
+      'Request-access flow with superadmin approval — no open registration',
+      'Website editor publishing to the public kalpitfilms.com site',
+    ],
+    links: [
+      { label: 'Open platform', url: 'https://app.kalpitfilms.com' },
+      { label: 'Visit website', url: 'https://kalpitfilms.com' },
+    ],
+  },
+  {
+    id: 'business-basecamp',
+    num: '03',
+    eyebrow: '03 / CONTENT · YOUTUBE',
+    title: 'Business Basecamp',
+    status: 'Live',
+    liveUrl: 'https://www.youtube.com/@Business-Basecamp',
+    description:
+      'A global English business-documentary channel: booms, busts, markets and the decisions behind them.',
+    tags: ['Storytelling', 'Research', 'Video'],
+    bgVar: 'var(--sand)',
+    artType: 'eventqueue',
+    modalTagline: 'Booms, busts and the decisions behind them.',
+    problem:
+      'Business stories are usually told as dry news or hype; the decisions and numbers behind booms and busts rarely get a clear, watchable telling.',
+    approach:
+      'Researching, scripting and producing voice-led documentary videos, with a second geography/history channel, GoThere Atlas, alongside it.',
+    inside: [
+      'Researched scripts with real numbers and business takeaways',
+      'Voice-led production built around my own narration',
+      'Also: GoThere Atlas, a geography and history channel',
+    ],
+    links: [
+      { label: 'Watch on YouTube', url: 'https://www.youtube.com/@Business-Basecamp' },
+      { label: 'GoThere Atlas', url: 'https://www.youtube.com/@GoThereAtlas' },
+    ],
+  },
+  {
+    id: 'production-management',
+    num: '04',
+    eyebrow: '04 / SALESFORCE · FELLOWSHIP',
     title: 'Production Management',
     description:
       'An end-to-end system bringing the workflows of film production into one connected place.',
@@ -68,11 +124,12 @@ export const PROJECTS = [
   },
   {
     id: 'vedlingua',
-    num: '03',
-    eyebrow: '03 / FULL-STACK · EDUCATION',
+    num: '05',
+    eyebrow: '05 / FULL-STACK · EDUCATION',
     title: 'VedLingua',
+    status: 'In progress',
     description:
-      'A language-learning platform making Sanskrit and Newari learning structured and approachable.',
+      'A language-learning platform making local-language learning structured and approachable. In progress — not deployed yet.',
     tags: ['React', 'Node.js', 'MongoDB'],
     bgVar: 'var(--lavender)',
     artType: 'vedlingua',
@@ -87,14 +144,14 @@ export const PROJECTS = [
       'Structured Sanskrit & Newari courses with quizzes',
     ],
     links: [
-      { label: 'Frontend repository', url: 'https://github.com/krishnaher0/vedaLearnFrontendWeb' },
-      { label: 'Backend repository', url: 'https://github.com/krishnaher0/vedaLearnBackendApi' },
+      { label: 'Frontend repository', url: 'https://github.com/DreaminProjects/vedaLearnFrontendWeb' },
+      { label: 'Backend repository', url: 'https://github.com/DreaminProjects/vedaLearnBackendApi' },
     ],
   },
   {
     id: 'chess-vision',
-    num: '04',
-    eyebrow: '04 / COMPUTER VISION',
+    num: '06',
+    eyebrow: '06 / COMPUTER VISION',
     title: 'Chess Vision',
     description:
       'Turning chessboards in images and video into recognized positions and recorded moves.',
@@ -117,11 +174,13 @@ export const PROJECTS = [
   },
   {
     id: 'eventqueue',
-    num: '05',
-    eyebrow: '05 / FULL-STACK · COMMUNITY',
+    num: '07',
+    eyebrow: '07 / FULL-STACK · COMMUNITY',
     title: 'EventQueue',
+    status: 'Live',
+    liveUrl: 'https://event-queue-frontend.vercel.app',
     description:
-      'Event discovery, bookings and venue listings, with community at the center.',
+      'Live event discovery, bookings and venue listings, with community at the center.',
     tags: ['React', 'Express', 'Socket.IO'],
     bgVar: 'var(--blue)',
     artType: 'eventqueue',
@@ -135,12 +194,16 @@ export const PROJECTS = [
       'Real-time Socket.IO notifications & community chat',
       'Integrated blogs & event analytics following MVC',
     ],
-    links: [],
+    links: [
+      { label: 'Visit live product', url: 'https://event-queue-frontend.vercel.app' },
+      { label: 'Frontend repository', url: 'https://github.com/DreaminProjects/EventQueue_Frontend' },
+      { label: 'Backend repository', url: 'https://github.com/DreaminProjects/Events_Queue_Backend' },
+    ],
   },
   {
     id: 'meat-shop',
-    num: '06',
-    eyebrow: '06 / FULL-STACK · COMMERCE',
+    num: '08',
+    eyebrow: '08 / FULL-STACK · COMMERCE',
     title: 'Meat Shop',
     description:
       'A complete online ordering experience, from browsing products to tracking an order.',
