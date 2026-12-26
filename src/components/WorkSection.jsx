@@ -1,5 +1,6 @@
 import { PROJECTS, PROFILE } from '../data/portfolioData';
 import ProjectIllustration from './ProjectIllustration';
+import Reveal from './Reveal';
 
 export default function WorkSection({ onSelectProject }) {
   return (
@@ -21,7 +22,8 @@ export default function WorkSection({ onSelectProject }) {
 
       {/* 3x2 Project Cards Grid */}
       <div className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-        {PROJECTS.map((project) => (
+        {PROJECTS.map((project, index) => (
+          <Reveal key={project.id} delay={(index % 3) * 90} className="h-full">
           <article
             key={project.id}
             onClick={() => onSelectProject(project)}
@@ -33,7 +35,7 @@ export default function WorkSection({ onSelectProject }) {
             }}
             tabIndex={0}
             role="button"
-            className="project-card group flex cursor-pointer flex-col rounded-[16px] border border-[var(--border)] bg-[var(--card)] p-4 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            className="project-card group flex h-full cursor-pointer flex-col rounded-[16px] border border-[var(--border)] bg-[var(--card)] p-4 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
           >
             <div className="relative">
               <ProjectIllustration type={project.artType} bgVar={project.bgVar} />
@@ -47,8 +49,16 @@ export default function WorkSection({ onSelectProject }) {
 
             <div className="flex flex-1 flex-col justify-between px-1 pt-5 pb-1">
               <div>
-                <span className="text-[10px] font-semibold tracking-[0.12em] text-[var(--muted-foreground)] uppercase">
-                  {project.eyebrow}
+                <span className="flex items-center gap-2">
+                  <span className="text-[10px] font-semibold tracking-[0.12em] text-[var(--muted-foreground)] uppercase">
+                    {project.eyebrow}
+                  </span>
+                  {project.status && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] px-2 py-0.5 text-[10px] font-semibold text-[var(--foreground)]">
+                      <span className={`h-1.5 w-1.5 rounded-full ${project.status === 'Live' ? 'live-dot bg-[var(--primary)]' : 'bg-[var(--muted-foreground)]'}`} />
+                      {project.status}
+                    </span>
+                  )}
                 </span>
                 <h3 className="mt-1.5 text-[21px] font-bold tracking-[-0.4px] text-[var(--foreground)] transition-colors group-hover:text-[var(--primary)]">
                   {project.title}
@@ -69,12 +79,24 @@ export default function WorkSection({ onSelectProject }) {
                     </span>
                   ))}
                 </div>
-                <span className="shrink-0 text-[12px] font-medium text-[var(--primary)]">
-                  Case study →
+                <span className="flex shrink-0 items-center gap-3 text-[12px] font-medium">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-[var(--foreground)] underline decoration-[var(--border)] underline-offset-4 transition hover:text-[var(--primary)] hover:decoration-[var(--primary)]"
+                    >
+                      Visit live ↗
+                    </a>
+                  )}
+                  <span className="text-[var(--primary)]">Case study →</span>
                 </span>
               </div>
             </div>
           </article>
+          </Reveal>
         ))}
       </div>
 

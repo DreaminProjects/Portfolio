@@ -15,9 +15,9 @@ export default function HeroSection() {
     <section id="top" className="mx-auto max-w-[1440px] px-6 py-14 sm:px-10 lg:px-16 lg:py-20">
       <div className="grid items-center gap-12 lg:grid-cols-[1.38fr_1fr] lg:gap-16 min-[1400px]:min-h-[600px]">
         {/* Left Column */}
-        <div>
+        <div className="hero-enter">
           <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--primary)]" />
+            <span className="live-dot h-1.5 w-1.5 rounded-full bg-[var(--primary)]" />
             <span className="text-[9px] font-semibold tracking-[0.14em] text-[var(--foreground)] uppercase">
               {PROFILE.statusBadge}
             </span>
@@ -87,7 +87,7 @@ export default function HeroSection() {
             type="button"
             onClick={handlePoke}
             style={{ transform: `rotate(${tilt}deg)` }}
-            className="group relative mt-6 cursor-pointer rounded-3xl p-4 transition-transform duration-300 focus:outline-none"
+            className="mascot-float group relative mt-6 cursor-pointer rounded-3xl p-4 transition-transform duration-300 focus:outline-none"
             aria-label="Poke companion mascot"
           >
             <svg
@@ -182,7 +182,7 @@ export default function HeroSection() {
               onClick={handlePoke}
               className="mt-1.5 text-[12px] font-medium text-[var(--primary)] transition hover:underline"
             >
-              poke me ✨
+              poke me
             </button>
           </div>
         </div>

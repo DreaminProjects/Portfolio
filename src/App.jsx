@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import HeroSection from './components/HeroSection';
 import IntroStrip from './components/IntroStrip';
 import Navbar from './components/Navbar';
+import Reveal from './components/Reveal';
 import ResumeModal from './components/ResumeModal';
 import ToolkitSection from './components/ToolkitSection';
 import WorkSection from './components/WorkSection';
@@ -22,9 +23,9 @@ export default function App() {
         <HeroSection />
         <IntroStrip />
         <WorkSection onSelectProject={setSelectedProject} />
-        <AboutSection />
-        <ToolkitSection />
-        <ContactSection />
+        <Reveal><AboutSection /></Reveal>
+        <Reveal><ToolkitSection /></Reveal>
+        <Reveal><ContactSection /></Reveal>
       </main>
 
       <Footer />
